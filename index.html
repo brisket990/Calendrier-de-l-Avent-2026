@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les Dieux de l'Avent</title>
+<meta name="claude:search" content="Calendrier de l'Avent sexy et drôle pour les femmes, dans l'esprit des calendriers de sportifs. Vingt-cinq portes découpées dans un stade enneigé s'ouvrent une par jour en décembre sur un bel homme torse nu, avec une légende humoristique, des favoris et un bouton panique.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;600&display=swap">
+<style>
+/* VOICE: coquin, drôle, chaleureux
+   IDEA: un calendrier en carton dont les portes sont découpées dans un stade de nuit
+   PICTURE: la grille elle-même, une seule photo panoramique
+   COLOUR: vert stade, neige, rouge ruban
+   TYPE: chiffres de maillot, texte rond */
+:root{color-scheme:dark;--bg:#05231d;--ink:#f1f8f5;--soft:#b5cfc6;--red:#cf1f3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1;margin:0}
+button{font:600 16px/1 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;border-radius:8px;min-height:44px;padding:0 18px;background:#12473b}
+button:hover{background:#1a5a4c}button:active{transform:scale(.98)}
+.red{background:var(--red);color:#fff}.red:hover{background:#b01731}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{max-width:1240px;margin:auto;padding:24px max(2vw,14px) 40px}
+header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
+h1{font-size:clamp(40px,6vw,64px)}header p{margin:6px 0 0;color:var(--soft)}
+#cal{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:8px;border-radius:14px;background:#021511}
+.door{position:relative;aspect-ratio:3/4;padding:0;border-radius:6px;background:#021511;overflow:hidden;perspective:900px}
+.door.big{grid-column:4/span 2;grid-row:2/span 2;aspect-ratio:auto}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .5s}
+.door.open:hover img{transform:scale(1.05)}
+.flap{position:absolute;inset:0;border-radius:6px;background:#0b3d32 url(media/stade.webp) no-repeat;transform-origin:left;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .2s .55s;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #ffffff40}
+.num{font-size:clamp(34px,5.4vw,68px);color:#fff;text-shadow:0 2px 14px #000c,0 0 3px #000}
+.big .num{font-size:clamp(70px,12vw,150px)}
+.locked .num{opacity:.72}
+.today .flap{box-shadow:inset 0 0 0 4px var(--red)}
+.open .flap,.opening .flap{transform:rotateY(-105deg);opacity:0;pointer-events:none}
+.door small{position:absolute;right:6px;bottom:4px;font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;text-shadow:0 1px 6px #000;opacity:0}
+.open small{opacity:1}.door i{position:absolute;left:6px;top:5px;font-size:20px;font-style:normal;color:#ff6f86;text-shadow:0 1px 4px #000}
+footer{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:20px;color:var(--soft);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#fff;color:#08251f;padding:12px 20px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:5;width:max-content;max-width:90vw}
+#toast.on{opacity:1}
+dialog{border:0;padding:0;margin:auto;color:inherit;background:#073128;border-radius:14px;width:min(880px,94vw);max-height:94dvh;overflow:hidden auto}
+dialog::backdrop{background:#01100ce8}
+dialog[open]{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr)}
+#media{height:min(86dvh,800px);aspect-ratio:9/16;overflow:hidden;background:#000}
+#media img,#media video{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.info h2{font-size:52px}.info p{margin:0;max-width:40ch}.info .job{color:var(--soft)}#line{font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:10px}button:disabled{opacity:.4;cursor:default}
+#boss{position:fixed;inset:0;background:#fff;color:#222;overflow:auto;padding:24px;z-index:9;font:15px/1.5 Calibri,Arial,sans-serif;color-scheme:light}
+#boss h2{font:700 22px/1.3 Calibri,Arial,sans-serif}#boss table{border-collapse:collapse;margin:16px 0;width:100%;max-width:820px}
+#boss td,#boss th{border:1px solid #ccc;padding:6px 10px;text-align:left}#boss th{background:#e8efe9}#boss td+td{text-align:right}
+#boss button{background:#eee;color:#222;font:15px Calibri,Arial,sans-serif}
+[hidden]{display:none!important}
+@media(max-width:700px){#cal{grid-template-columns:repeat(4,1fr);gap:5px;padding:5px}.door.big{grid-column:2/span 2;grid-row:3/span 2}.num{font-size:44px}.big .num{font-size:110px}
+dialog[open]{grid-template-columns:minmax(0,1fr)}#media{height:min(46dvh,62dvw + 200px);aspect-ratio:auto;width:100%}#media img,#media video{object-position:50% 20%}.info{padding:16px 18px;gap:10px}.info h2{font-size:38px}#line{font-size:17px}.info button{padding:0 13px;font-size:15px}}
+@media(prefers-reduced-motion:no-preference){#media img{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.16) translateY(2%)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<header><div><h1>Les Dieux de l'Avent</h1><p>Un bel homme par jour jusqu'à Noël. Tu l'as bien mérité.</p></div>
+<button class="red" id="panic" title="Raccourci : touche P">Quelqu'un arrive !</button></header>
+<div id="cal"></div>
+<footer><span>Personnages fictifs et adultes, images créées par IA.</span><span class="row"><button id="reset">Tout refermer</button><button id="preview">Tout débloquer (aperçu)</button></span></footer>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="dlg" aria-labelledby="name"><div id="media"></div><div class="info">
+<h2 id="name"></h2><p class="job" id="job"></p><p id="line"></p>
+<div class="row"><button class="red" id="fav"></button><button id="panic2">Quelqu'un arrive !</button></div>
+<div class="row"><button id="prev">Précédent</button><button id="next">Suivant</button><button id="close">Fermer</button></div>
+</div></dialog>
+<section id="boss" hidden><h2>Suivi des dépenses du foyer, décembre 2026</h2>
+<table><tr><th>Poste</th><th>Prévu</th><th>Réel</th></tr><tr><td>Courses alimentaires</td><td>520 €</td><td>487 €</td></tr><tr><td>Électricité</td><td>140 €</td><td>152 €</td></tr><tr><td>Assurance habitation</td><td>38 €</td><td>38 €</td></tr><tr><td>Cadeaux de Noël</td><td>300 €</td><td>341 €</td></tr><tr><td>Joints de robinet</td><td>12 €</td><td>9 €</td></tr></table>
+<button id="back">Actualiser le tableau</button></section>
+<script>{
+const MEN=[
+["Mathis","Rugbyman","Il plaque, il transforme, et il fait la vaisselle."],
+["Romain","Pompier","Venu éteindre un feu. En a allumé douze."],
+["Amadou","Nageur","Le maître-nageur qui donne envie de boire la tasse."],
+["Gaspard","Bûcheron","Il a coupé ton sapin. Il peut aussi le décorer."],
+["Enzo","Boxeur","Un seul regard et c'est le K.-O."],
+["Sacha","Pâtissier","Il pétrit longtemps. C'est le secret d'une bonne brioche."],
+["Liam","Surfeur","En décembre ? Oui. Il n'a jamais froid, lui."],
+["Thierry","Mécanicien","Il trouve toujours d'où vient le petit bruit."],
+["Noé","Danseur","Souple, précis, et il a le sens du rythme."],
+["Min-jun","Témoin du marié","La cérémonie est finie. La chemise aussi."],
+["Florian","Moniteur de ski","Plante du bâton, flexion, et on respire."],
+["Mateo","Gaucho","Il murmure à l'oreille des chevaux. Et pas que."],
+["Isaac","Saxophoniste","Il joue tard, il joue bien, il prend les demandes."],
+["Tane","Troisième ligne","Sous la pluie, c'est encore mieux. On a vérifié."],
+["Ewan","Highlander","Non, on ne sait pas ce qu'il y a sous le kilt."],
+["Baptiste","Menuisier","Il monte les meubles sans lire la notice."],
+["Arjun","Professeur de yoga","Inspire. Expire. Enfin, essaie."],
+["Nils","Hockeyeur","Il fait fondre la patinoire. Le club s'en plaint."],
+["Yann","Marin","Une femme dans chaque port ? Non, il t'attendait."],
+["Jules","Libraire","Il te lit trois chapitres, puis il te masse les pieds."],
+["Philippe","Épicurien","Comme le bon vin. En mieux conservé."],
+["Hugo","Vétérinaire","Le chiot est à adopter. Lui, on négocie."],
+["Rafael","Gymnaste","Il tient la position aussi longtemps qu'il faut."],
+["Adrien","Ton cadeau","Il suffit de tirer sur le ruban."],
+["Le Père Noël","Remplaçant","Cette année, c'est le fils qui fait la tournée."]];
+const VIDEOS=[1,2,3,5,6,7,8,9,10,11,12,13,15,16,17,18,19,20,21,22,23,24,25]; // jours disposant d'un clip media/NN.mp4
+const ORDER=[14,7,19,2,11,23,5,9,21,16,4,12,25,18,1,24,6,13,20,10,3,17,8,22,15];
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,"0"),src=n=>`media/${pad(n)}.webp`;
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let opened=load("avent-ouvertes-2"),favs=load("avent-favoris"),all=false,cur=1,timer;
+const ok=n=>all||new Date()>=new Date(2026,11,n);
+const cal=$("cal"),dlg=$("dlg");
+cal.innerHTML=ORDER.map(n=>`<button class="door${n==25?" big":""}" data-n="${n}"><span class="flap"><span class="num">${n}</span></span><small>${n}</small></button>`).join("");
+const door=n=>cal.querySelector(`[data-n="${n}"]`);
+function paint(){const now=new Date();for(let n=1;n<=25;n++){const d=door(n),o=opened.includes(n)&&ok(n);
+ if(o&&!d.querySelector("img")){const im=new Image();im.src=src(n);im.alt="";d.prepend(im)}
+ d.classList.toggle("open",o);d.classList.toggle("locked",!ok(n));
+ d.classList.toggle("today",now.getFullYear()==2026&&now.getMonth()==11&&now.getDate()==n);
+ d.setAttribute("aria-label",`Porte ${n}${o?", ouverte : "+MEN[n-1][0]:ok(n)?", à ouvrir":", verrouillée"}`);
+ d.querySelector("i")?.remove();if(o&&favs.includes(n))d.insertAdjacentHTML("beforeend","<i>♥</i>")}}
+function slice(){const W=cal.clientWidth,H=cal.clientHeight,r=1.5,w=Math.max(W,H*r),h=w/r,ox=(w-W)/2,oy=(h-H)/2;
+ for(const d of cal.children){const f=d.firstElementChild.matches(".flap")?d.firstElementChild:d.querySelector(".flap");f.style.backgroundSize=`${w}px ${h}px`;f.style.backgroundPosition=`${-d.offsetLeft-ox}px ${-d.offsetTop-oy}px`}}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.remove("on"),2600)}
+function show(n){cur=n;if(!opened.includes(n)){opened.push(n);save("avent-ouvertes-2",opened)}
+ const m=MEN[n-1];$("name").textContent=m[0];$("job").textContent=`${m[1]}, porte ${n}`;$("line").textContent=m[2];
+ const e=document.createElement(VIDEOS.includes(n)?"video":"img");
+ if(e.tagName=="VIDEO"){e.src=`media/${pad(n)}.mp4`;e.poster=src(n);e.loop=e.muted=e.playsInline=e.autoplay=true}else{e.src=src(n);e.alt=`${m[0]}, ${m[1].toLowerCase()}`}
+ $("media").replaceChildren(e);$("prev").disabled=n<2;$("next").disabled=n>24||!ok(n+1);heart();if(!dlg.open)dlg.showModal();paint()}
+function heart(){const f=favs.includes(cur);$("fav").textContent=f?"♥ Dans mes favoris":"♡ Je le garde"}
+cal.onclick=e=>{const d=e.target.closest(".door");if(!d)return;const n=+d.dataset.n;
+ if(!ok(n))return toast(`Patience ! Il arrive le ${n} décembre.`);
+ if(d.classList.contains("open"))return show(n);
+ const im=new Image();im.src=src(n);im.alt="";if(!d.querySelector("img"))d.prepend(im);d.classList.add("opening");
+ setTimeout(()=>{d.classList.remove("opening");show(n)},850)};
+$("fav").onclick=()=>{favs=favs.includes(cur)?favs.filter(x=>x!=cur):[...favs,cur];save("avent-favoris",favs);heart();paint()};
+$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);$("close").onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
+const boss=on=>{if(on)dlg.close();$("boss").hidden=!on;document.querySelector("main").hidden=on;document.title=on?"Budget décembre":"Les Dieux de l'Avent";if(!on)slice()};
+$("panic").onclick=$("panic2").onclick=()=>boss(true);$("back").onclick=()=>boss(false);
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()=="p")boss($("boss").hidden);
+ if(dlg.open&&e.key=="ArrowRight"&&!$("next").disabled)show(cur+1);if(dlg.open&&e.key=="ArrowLeft"&&!$("prev").disabled)show(cur-1)});
+$("preview").onclick=()=>{all=!all;$("preview").textContent=all?"Revenir aux vraies dates":"Tout débloquer (aperçu)";paint()};
+$("reset").onclick=()=>{opened=[];save("avent-ouvertes-2",opened);all=false;$("preview").textContent="Tout débloquer (aperçu)";paint();scrollTo({top:0,behavior:"smooth"})};
+const ro=new ResizeObserver(slice);ro.observe(cal);paint();slice();
+}</script></body></html>
