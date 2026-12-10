@@ -41,7 +41,7 @@ dialog::backdrop{background:#01100ce8}
 dialog[open]{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr)}
 #media{height:min(86dvh,800px);aspect-ratio:9/16;overflow:hidden;background:#000}
 #media img,#media video{width:100%;height:100%;object-fit:cover;display:block}
-#media video[src*="/14."]{transform:scale(1.17);transform-origin:50% 30%}
+#media video[src*="/14."]{clip-path:inset(4.4% 7.3% 10.1%);transform:scale(1.17);transform-origin:50% 30%}
 .info{padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center}
 .info h2{font-size:52px}.info p{margin:0;max-width:40ch}.info .job{color:var(--soft)}#line{font-size:19px}
 .row{display:flex;flex-wrap:wrap;gap:10px}button:disabled{opacity:.4;cursor:default}
@@ -51,7 +51,19 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr)}
 #boss button{background:#eee;color:#222;font:15px Calibri,Arial,sans-serif}
 [hidden]{display:none!important}
 @media(max-width:700px){#cal{grid-template-columns:repeat(4,1fr);gap:5px;padding:5px}.door.big{grid-column:2/span 2;grid-row:3/span 2}.num{font-size:44px}.big .num{font-size:110px}
-dialog[open]{grid-template-columns:minmax(0,1fr)}#media{height:min(46dvh,62dvw + 200px);aspect-ratio:auto;width:100%}#media img,#media video{object-position:50% 20%}.info{padding:16px 18px;gap:10px}.info h2{font-size:38px}#line{font-size:17px}.info button{padding:0 13px;font-size:15px}}
+}
+#x{display:none}
+@media(max-width:700px),(max-height:500px){
+html:has(dialog[open]){overflow:hidden}
+dialog,dialog[open]{display:none;width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;background:#000;overflow:hidden;margin:0}
+dialog[open]{display:block}
+#media{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;display:grid;place-items:center;touch-action:none}
+#media img,#media video{width:min(100vw,56.25dvh);height:auto;aspect-ratio:9/16}
+.info{position:absolute;inset:auto 0 0;padding:70px 18px 18px;gap:8px;background:linear-gradient(transparent,#031a15d9 35%,#031a15f2);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .3s,opacity .3s}
+.info h2{font-size:38px}#line{font-size:17px}.info button{padding:0 13px;font-size:15px}#close{display:none}
+.plein .info{transform:translateY(100%);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility 0s .3s}
+#x{display:grid;place-items:center;position:absolute;top:12px;right:12px;width:44px;padding:0;border-radius:50%;background:#031a15b3;font-size:24px;color:#fff}
+}
 @media(prefers-reduced-motion:no-preference){#media img{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.16) translateY(2%)}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -66,7 +78,7 @@ dialog[open]{grid-template-columns:minmax(0,1fr)}#media{height:min(46dvh,62dvw +
 <h2 id="name"></h2><p class="job" id="job"></p><p id="line"></p>
 <div class="row"><button class="red" id="fav"></button><button id="panic2">Quelqu'un arrive !</button></div>
 <div class="row"><button id="prev">Précédent</button><button id="next">Suivant</button><button id="close">Fermer</button></div>
-</div></dialog>
+</div><button id="x" aria-label="Fermer">×</button></dialog>
 <section id="boss" hidden><h2>Suivi des dépenses du foyer, décembre 2026</h2>
 <table><tr><th>Poste</th><th>Prévu</th><th>Réel</th></tr><tr><td>Courses alimentaires</td><td>520 €</td><td>487 €</td></tr><tr><td>Électricité</td><td>140 €</td><td>152 €</td></tr><tr><td>Assurance habitation</td><td>38 €</td><td>38 €</td></tr><tr><td>Cadeaux de Noël</td><td>300 €</td><td>341 €</td></tr><tr><td>Joints de robinet</td><td>12 €</td><td>9 €</td></tr></table>
 <button id="back">Actualiser le tableau</button></section>
@@ -127,12 +139,18 @@ cal.onclick=e=>{const d=e.target.closest(".door");if(!d)return;const n=+d.datase
  const im=new Image();im.src=src(n);im.alt="";if(!d.querySelector("img"))d.prepend(im);d.classList.add("opening");
  setTimeout(()=>{d.classList.remove("opening");show(n)},850)};
 $("fav").onclick=()=>{favs=favs.includes(cur)?favs.filter(x=>x!=cur):[...favs,cur];save("avent-favoris",favs);heart();paint()};
-$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);$("close").onclick=()=>dlg.close();
+$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);$("close").onclick=$("x").onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
 const boss=on=>{if(on)dlg.close();$("boss").hidden=!on;document.querySelector("main").hidden=on;document.title=on?"Budget décembre":"Les Dieux de l'Avent";if(!on)slice()};
 $("panic").onclick=$("panic2").onclick=()=>boss(true);$("back").onclick=()=>boss(false);
 addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()=="p")boss($("boss").hidden);
  if(dlg.open&&e.key=="ArrowRight"&&!$("next").disabled)show(cur+1);if(dlg.open&&e.key=="ArrowLeft"&&!$("prev").disabled)show(cur-1)});
 $("reset").onclick=()=>{opened=[];save("avent-ouvertes-2",opened);paint();scrollTo({top:0,behavior:"smooth"})};
+// Téléphone : toucher la vidéo masque ou affiche le texte, glisser vers le bas le masque, vers le haut l'affiche
+let start=null;dlg.addEventListener("pointerdown",e=>{start=e.target.closest("button")?null:[e.clientX,e.clientY]});
+dlg.addEventListener("pointercancel",()=>start=null);
+dlg.addEventListener("pointerup",e=>{if(!start)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
+ if(Math.abs(dx)<10&&Math.abs(dy)<10)dlg.classList.toggle("plein");else if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx))dlg.classList.toggle("plein",dy>0)});
+dlg.addEventListener("close",()=>dlg.classList.remove("plein"));
 const ro=new ResizeObserver(slice);ro.observe(cal);paint();slice();
 }</script></body></html>
